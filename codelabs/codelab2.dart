@@ -1,4 +1,6 @@
 // Flutter Codelab #2 Mounts of the World 
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 //-----GLOBAL VARIABLES-----
@@ -53,6 +55,7 @@ void main() {
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false, 
+      scrollBehavior: const AppScrollBehavior(),
       home: MountsApp() // SplashPage()
     )
   );
@@ -470,4 +473,16 @@ class AppBottomBarItem {
     this.label = '',
     this.isSelected = false
   });
+}
+
+class AppScrollBehavior extends MaterialScrollBehavior {
+  const AppScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+        PointerDeviceKind.stylus,
+      };
 }

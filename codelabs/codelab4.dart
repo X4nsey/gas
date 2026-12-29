@@ -1,4 +1,6 @@
 // Flutter Codelab #4 — Building UI Layouts in Flutter (Pt.2, Codelab 3): Bridges of the World (Complete 3-page App)
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 final Color mainYellow = Color(0xFFFFB02F);
@@ -44,6 +46,7 @@ void main() {
   runApp(
     MaterialApp(
       home: SplashPage(),
+      scrollBehavior: const AppScrollBehavior(),
       debugShowCheckedModeBanner: false
     )
   );
@@ -429,4 +432,16 @@ class BottomBarModel {
   bool? isSelected;
 
   BottomBarModel({ this.icon, this.isSelected });
+}
+
+class AppScrollBehavior extends MaterialScrollBehavior {
+  const AppScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+        PointerDeviceKind.stylus,
+      };
 }
