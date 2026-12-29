@@ -1,5 +1,4 @@
-// Flutter Codelab #3 — Building UI Layouts in Flutter (Pt.1): Mounts of the World (Complete 3-page App with Details Page)
-// ignore: deprecated_member_use
+// Flutter Codelab #3 — Building UI Layouts in Flutter Mounts of the World 
 import 'package:flutter/material.dart';
 
 //-----GLOBAL VARIABLES-----
