@@ -49,18 +49,25 @@ void main() {
   );
 }
 
-class SplashPage extends StatelessWidget {
-  
+class SplashPage extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
+  State<SplashPage> createState() => _SplashPageState();
+}
 
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
     Future.delayed(const Duration(seconds: 2), () {
-      if (!context.mounted) return;
-      Navigator.of(context).push(
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => LandingPage())
       );
     });
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Stack(
       children: [
         Container(
@@ -224,9 +231,11 @@ class AttractionCard extends StatelessWidget {
               children: [
                 Container(
                   decoration: BoxDecoration(
+                    color: primaryGray,
                     image: DecorationImage(
                       image: NetworkImage(attractionModel!.imgPath!),
-                      fit: BoxFit.cover
+                      fit: BoxFit.cover,
+                      onError: (_, __) {},
                     )
                   )
                 ),
@@ -317,9 +326,11 @@ class DetailsPage extends StatelessWidget {
         children: [
           Container(
               decoration: BoxDecoration(
+                color: primaryGray,
                 image: DecorationImage(
                   image: NetworkImage(selectedModel!.imgPath!),
-                  fit: BoxFit.cover
+                  fit: BoxFit.cover,
+                  onError: (_, __) {},
                 )
               )
             ),

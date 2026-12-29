@@ -7,7 +7,7 @@ final Color mainColor = Color(0xFFFF5656);
 final List<MountModel> mountItems = [
   MountModel(
       path:
-          'https://sa.kapamilya.com/absnews/abscbnnews/media/2021/afp/01/17/20210116-mt-semeru-indonesia-ash-afp-s.jpg',
+          'https://upload.wikimedia.org/wikipedia/commons/1/12/Semeru.jpg',
       name: 'Mount Semeru',
       description:
           'Semeru, or Mount Semeru, is an active volcano in East Java, Indonesia. It is located in the subduction zone, where the Indo-Australia plate subducts under the Eurasia plate. It is the highest mountain on the island of Java.',
@@ -20,7 +20,7 @@ final List<MountModel> mountItems = [
           'Mount Merbabu is a dormant stratovolcano in Central Java province on the Indonesian island of Java. The name Merbabu could be loosely translated as Mountain of Ash from the Javanese combined words; Meru means mountain and awu or abu means ash.',
       location: 'Central Java'),
   MountModel(
-      path: 'https://cdn.dlmag.com/wp-content/uploads/2019/07/maunaloa1.jpg',
+      path: 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Mauna_Loa_Volcano.jpg',
       name: 'Mauna Loa',
       description:
           'Mauna Loa is one of five volcanoes that form the Island of Hawaii in the U.S. state of Hawai in the Pacific Ocean. The largest subaerial volcano in both mass and volume, Mauna Loa has historically been considered the largest volcano on Earth, dwarfed only by Tamu Massif.',
@@ -60,17 +60,25 @@ void main() {
 
 //-----PAGES-----
 // splash page
-class SplashPage extends StatelessWidget {
+class SplashPage extends StatefulWidget {
+  @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => MountsApp()),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-
-    Future.delayed(const Duration(seconds: 2), () {
-      if (!context.mounted) return;
-      Navigator.of(context)
-          .push(MaterialPageRoute(builder: (context) => MountsApp()));
-    });
-
     return Container(
       color: mainColor,
       child: Stack(
@@ -165,9 +173,11 @@ class DetailsPage extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(30),
                     decoration: BoxDecoration(
+                      color: Colors.grey.shade800,
                       image: DecorationImage(
                           image: NetworkImage(selectedItem.path),
-                          fit: BoxFit.cover
+                          fit: BoxFit.cover,
+                          onError: (_, __) {},
                         )
                       ),
                   ),
@@ -223,25 +233,27 @@ class DetailsPage extends StatelessWidget {
               children: [
                 DetailsRatingBar(),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
-                        child: Text('About ${selectedItem.name}', 
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                          child: Text('About ${selectedItem.name}', 
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold
+                            )
                           )
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                          child: Text('${selectedItem.description}', style: TextStyle(fontSize: 12))
                         )
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(left: 20, right: 20, bottom: 20),
-                        child: Text('${selectedItem.description}', style: TextStyle(fontSize: 12))
-                      )
-                    ],
+                      ],
+                    ),
                   )
                 ),
                 DetailsBottomActions()
@@ -268,7 +280,12 @@ class AppHeader extends StatelessWidget {
               'https://avatars.githubusercontent.com/u/5081804?v=4',
               width: 50,
               height: 50,
-              fit: BoxFit.cover
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => CircleAvatar(
+                radius: 25,
+                backgroundColor: mainColor,
+                child: Icon(Icons.person, color: Colors.white),
+              ),
             ),
           ),
           SizedBox(width: 20),
@@ -371,10 +388,12 @@ class AppMountListView extends StatelessWidget {
               margin: EdgeInsets.all(10),
               width: 150,
               decoration: BoxDecoration(
+                color: Colors.grey.shade800,
                 borderRadius: BorderRadius.circular(15),
                 image: DecorationImage(
                   image: NetworkImage(currentMount.path),
-                  fit: BoxFit.cover
+                  fit: BoxFit.cover,
+                  onError: (_, __) {},
                 )
               ),
               child: Column(
