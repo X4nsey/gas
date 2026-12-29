@@ -1,5 +1,4 @@
 // Flutter Codelab #4 — Building UI Layouts in Flutter (Pt.2, Codelab 3): Bridges of the World (Complete 3-page App)
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 final Color mainYellow = Color(0xFFFFB02F);
